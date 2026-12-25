@@ -41,17 +41,6 @@ export function parseCSV(text) {
   return rows;
 }
 
-function escapeField(value) {
-  const str = String(value ?? '');
-  if (/[\r\n]/.test(str)) throw new Error('項目内の改行は使えません。');
-  return /[",]/.test(str) ? '"' + str.replaceAll('"', '""') + '"' : str;
-}
-
-export function toCSV(rows) {
-  const values = rows.map(p => [p.category, p.contest, p.title, p.url, p.rating, p.diff]);
-  return [columns, ...values].map(row => row.map(escapeField).join(',')).join('\n') + '\n';
-}
-
 export async function loadProblems() {
   let text;
   try {

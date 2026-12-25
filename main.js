@@ -1,8 +1,8 @@
-import { categories, loadProblems } from './data.js';
+import { categories, loadProblems } from './data.js?v=2';
 
 const columns = { contest: 'コンテスト', title: '問題名', rating: 'おすすめ度', diff: '推定diff' };
 const collator = new Intl.Collator('ja', { numeric: true, sensitivity: 'base' });
-const sections = [['programming', 'code'], ['omc', 'math'], ['other', 'puzzle']];
+const sections = ['programming', 'omc', 'other'];
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -11,40 +11,31 @@ function element(tag, className, text) {
   return node;
 }
 
-function icon(name) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('aria-hidden', 'true');
-  const use = document.createElementNS(ns, 'use');
-  use.setAttribute('href', '#' + name);
-  svg.append(use);
-  return svg;
-}
-
 function stars(value) {
   const group = element('span', 'stars');
-  group.setAttribute('role', 'img');
   group.setAttribute('aria-label', 'おすすめ度 ' + value);
+  group.setAttribute('role', 'img');
   group.title = 'おすすめ度 ' + value;
-  for (let i = 1; i <= Math.max(5, value); i++) {
-    const star = icon('star');
-    if (i > value) star.classList.add('empty');
-    group.append(star);
-  }
-  group.append(element('span', 'mobile-score', value));
+  const display = element('span', 'star-scale', '★'.repeat(value));
+  display.append(element('span', 'empty', '★'.repeat(Math.max(0, 5 - value))));
+  group.append(display, element('span', 'mobile-score', value));
   return group;
 }
 
+// AtCoder Problems light palette and Topcoder-style difficulty circles.
+const colors = ['#808080', '#804000', '#008000', '#00C0C0', '#0000FF', '#C0C000', '#FF8000', '#FF0000'];
 function difficulty(value) {
   if (value == null) return element('span', 'missing', '—');
   const label = element('span', 'difficulty', value);
-  // Each 400-point band has a color. The circle shows progress within that band.
-  const colors = ['#6c7482', '#985123', '#148243', '#00858e', '#334fc2', '#b38300', '#dc6806', '#d54148'];
-  const level = element('span', 'level');
-  level.setAttribute('aria-hidden', 'true');
+  const circle = element('span', 'level');
+  circle.setAttribute('aria-hidden', 'true');
   label.style.color = colors[Math.min(Math.floor(value / 400), colors.length - 1)];
-  level.style.setProperty('--progress', value >= 3200 ? '100%' : (value % 400) / 4 + '%');
-  label.prepend(level);
+  if (value < 3200) {
+    circle.style.setProperty('--progress', (value % 400) / 4 + '%');
+  } else {
+    circle.classList.add(value < 3600 ? 'bronze' : value < 4000 ? 'silver' : 'gold');
+  }
+  label.prepend(circle);
   return label;
 }
 
@@ -57,7 +48,6 @@ function row(problem) {
   link.href = problem.url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  link.append(icon('arrow'));
   tr.insertCell().append(link);
   tr.insertCell().append(stars(problem.rating));
   tr.insertCell().append(difficulty(problem.diff));
@@ -65,15 +55,13 @@ function row(problem) {
 }
 
 function sectionFor(category, index, problems) {
-  const [id, symbol] = sections[index];
+  const id = sections[index];
   const section = element('section');
   section.id = id;
   const heading = element('div', 'section-heading');
   const title = element('h2', '', category);
   title.id = id + '-heading';
-  title.prepend(icon(symbol));
   const reset = element('button', 'reset', '元の順に戻す');
-  reset.prepend(icon('reset'));
   heading.append(title, element('span', 'count', problems.length + '問'), reset);
   section.append(heading);
 
@@ -90,7 +78,6 @@ function sectionFor(category, index, problems) {
       const selected = cell.dataset.key === active;
       if (selected) cell.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
       else cell.removeAttribute('aria-sort');
-      cell.querySelector('svg').replaceWith(icon(selected ? 'sorted' : 'sort'));
     }
     reset.hidden = !active;
     const ordered = [...entries];
@@ -107,7 +94,6 @@ function sectionFor(category, index, problems) {
     th.scope = 'col';
     th.dataset.key = key;
     const button = element('button', '', label);
-    button.append(icon('sort'));
     button.addEventListener('click', () => {
       direction = active === key ? -direction : key === 'rating' ? -1 : 1;
       active = key;
@@ -131,8 +117,6 @@ function sectionFor(category, index, problems) {
 const list = document.getElementById('list');
 try {
   const problems = await loadProblems();
-  const total = document.getElementById('total');
-  total.replaceChildren('全', element('strong', '', problems.length), '問');
   categories.forEach((category, i) => {
     list.append(sectionFor(category, i, problems.filter(p => p.category === category)));
   });

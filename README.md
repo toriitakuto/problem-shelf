@@ -1,18 +1,10 @@
-# Problem Shelf
+# おすすめ作問集
 
-[おすすめ問題集](https://toriitakuto.github.io/problem-shelf/)　·　[問題を編集](https://toriitakuto.github.io/problem-shelf/edit.html)　·　[CSV を直接編集](https://github.com/toriitakuto/problem-shelf/edit/main/problems.csv)
+[公開ページ](https://toriitakuto.github.io/problem-shelf/)
 
-競プロ、OMC、その他の問題をまとめています。問題名から出題ページを開けます。各表の見出しを押すとその表の並び順が切り替わり、「元の順に戻す」で CSV の順序に戻ります。
+各表の見出しを押すと並び順が切り替わります。「元の順に戻す」で CSV の順序に戻ります。
 
-## 問題を追加・編集・削除する
-
-1. [編集画面](https://toriitakuto.github.io/problem-shelf/edit.html) で「＋ 問題を追加」または各行の「編集」「削除」を選びます。「元に戻す」で取り消せます。
-2. 「GitHub で保存」→「CSV をコピー」→「GitHub の編集画面を開く」と進みます。
-3. GitHub でファイルの中をクリックし、Ctrl+A、Ctrl+V で内容全体を置き換えます。差分を確認し、「Commit changes…」から `main` にコミットします。
-
-編集画面の下書きはそのブラウザに保存されます。公開にはリポジトリへの書き込み権限が必要です。GitHub Pages が更新されるまで数分かかることがあります。
-
-## CSV を直接更新する
+## 問題の更新
 
 [problems.csv](./problems.csv) の先頭行を残して、1問につき1行を追加・変更・削除します。カテゴリ内の初期表示はファイルの行順です。
 
@@ -36,4 +28,6 @@ OMC,OMC,007D,https://onlinemathcontest.com/contests/omc007/tasks/49,4,1488
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-HTML、CSS、JavaScript と CSV で動作します。ビルドは不要です。GitHub Pages は `main` のルートから配信します。Web で編集した後は、ローカルでも `git pull --ff-only` で更新を取り込んでください。
+GitHub Pages は `main` ブランチのルートから配信します。更新した `problems.csv` をコミットして push すると公開内容が変わります。
+
+推定diff の配色と円の塗り方は [AtCoder Problems](https://github.com/kenkoooo/AtCoderProblems/tree/main/atcoder-problems-frontend/src) に合わせています。
