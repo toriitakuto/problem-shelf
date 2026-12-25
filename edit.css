@@ -1,0 +1,91 @@
+:root {
+  --ink: #172441;
+  --accent: #4358d5;
+  --line: #dfe5ef;
+  --muted: #58657f;
+  color: var(--ink);
+  font: 14px/1.6 system-ui, "Yu Gothic UI", "Hiragino Sans", Meiryo, sans-serif;
+  scrollbar-gutter: stable;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0 0 5rem }
+body:has(dialog[open]) { overflow: hidden }
+.wrap { width: min(1080px, 92%); margin: auto }
+header { border-bottom: 1px solid var(--line) }
+nav, .brand, .toolbar, .actions { display: flex; align-items: center; gap: 10px }
+nav { justify-content: space-between; min-height: 68px }
+.brand { color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; font-size: 22px; font-weight: 750; letter-spacing: -.035em }
+a { color: var(--accent); text-decoration: none; font-weight: 600 }
+a:hover { text-decoration: underline; text-underline-offset: .2em }
+h1 { margin: 34px 0 4px; font-size: 28px }
+h2 { margin: 0 0 1em; font-size: 21px }
+p { color: var(--muted); margin: 0 0 .75em }
+#message { min-height: 1.6em; margin: 0; font-weight: 600; color: var(--accent) }
+.toolbar { position: sticky; top: 0; background: white; padding: 15px 0; flex-wrap: wrap }
+#count { font-size: 16px; margin-right: auto }
+button, .button, input, select, textarea {
+  font: inherit; color: inherit; border: 1px solid #cad3e3; background: white;
+  padding: 8px 14px; border-radius: 8px;
+}
+button, .button { font-weight: 600; white-space: nowrap; cursor: pointer; text-align: center }
+button:disabled { opacity: .5; cursor: default }
+button:enabled:hover, .button:hover { background: #f1f4ff; text-decoration: none }
+.primary { background: var(--accent); color: white; border-color: var(--accent) }
+.primary:enabled:hover { background: #3348be }
+.plain { padding: 7px 10px; border: 0; color: var(--accent) }
+.danger, .warning, #message.warning { color: #b0364a }
+.danger:hover:enabled { background: #fff1f2 }
+:focus-visible { outline: 3px solid #91a0ff; outline-offset: 2px }
+.panel { border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
+table { width: 100%; border-collapse: collapse; text-align: left }
+th, td { padding: 9px 16px; white-space: nowrap; border-bottom: 1px solid var(--line) }
+th { color: var(--muted); font-size: 13px; background: #f6f8fc; padding-block: 13px }
+td:nth-child(2), td:nth-child(3) { white-space: normal; overflow-wrap: anywhere }
+td:nth-child(3) { width: 48% }
+td:nth-child(3) a { color: var(--ink) }
+td:nth-child(3) a:hover { color: var(--accent) }
+td:nth-child(n+4), th:nth-child(n+4), #empty { text-align: center; font-variant-numeric: tabular-nums }
+td:nth-child(4) { color: #995d00 }
+tbody tr:last-child td { border: 0 }
+tr.highlight td { background: #f1f4ff }
+.highlight button { background: transparent }
+#empty { padding: 20px }
+dialog { color: inherit; border: 0; width: min(510px, 94%); border-radius: 16px; padding: clamp(16px, 4vw, 28px) }
+dialog::backdrop { background: rgb(19 30 52 / 42%) }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+label { min-width: 0; font-weight: 600; display: block; margin-bottom: 14px }
+input, select, textarea { width: 100%; font-weight: 400; padding: 9px; margin-top: 5px; font-size: 16px }
+.actions { justify-content: flex-end; margin-top: 20px; flex-wrap: wrap }
+.steps { justify-content: flex-start }
+ol { padding-left: 1.6em }
+li { padding-left: .25em; margin-bottom: .6em }
+details { margin-top: 18px }
+summary { cursor: pointer; color: var(--muted) }
+textarea { font: 13px/1.5 monospace; resize: vertical }
+@media (max-width: 850px) {
+  th, td { padding-inline: 9px }
+}
+@media (max-width: 730px) {
+  .wrap { width: 94% }
+  .brand { font-size: 17px; gap: 5px; }
+  .brand img { width: 27px; height: 27px; }
+  nav { min-height: 58px }
+  h1 { margin-top: 20px; font-size: 24px }
+  .toolbar { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; padding: 10px 0 }
+  #count { grid-column: 1 / 3; grid-row: 1 }
+  #reset { grid-column: 3; grid-row: 1; justify-self: end }
+  .toolbar button { grid-row: 2; font-size: 13px; padding: 9px 5px }
+  .toolbar #reset { padding: 2px 0 }
+  table, tbody { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tr { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 12px; padding: 14px; align-items: center }
+  tr + tr { border-top: 1px solid var(--line) }
+  td { border: 0; display: block; padding: 0; font-size: 13px; color: var(--muted) }
+  td:nth-child(2) { grid-column: span 2 }
+  td:nth-child(3) { grid-column: 1 / -1; width: auto; font-size: 16px }
+  td:nth-child(5) { text-align: left }
+  td:nth-child(5)::before { content: "推定diff " }
+  tr.highlight { background: #f1f4ff }
+  .steps > * { width: 100% }
+}

@@ -1,0 +1,53 @@
+カテゴリ,コンテスト,問題名,リンク,おすすめ度,推定diff
+競プロ,AGC,Hamiltonian Path Inversion,https://atcoder.jp/contests/agc077/tasks/agc077_e,6,3944
+競プロ,ARC,Flip Row or Col 2,https://atcoder.jp/contests/arc199/tasks/arc199_a,5,2285
+競プロ,yukicoder,LCMST,https://yukicoder.me/problems/no/1917,5,2500
+競プロ,yukicoder,Simple Math!,https://yukicoder.me/problems/no/2066,5,2600
+競プロ,AGC,Long Increasing Walk,https://atcoder.jp/contests/agc077/tasks/agc077_b,5,2794
+競プロ,ARC,GCD of Product of Arithmetic Progression,https://atcoder.jp/contests/arc216/tasks/arc216_d,5,3079
+競プロ,ARC,Swap or Reverse,https://atcoder.jp/contests/arc216/tasks/arc216_e,5,3200
+競プロ,AGC,Range Replace 2,https://atcoder.jp/contests/agc077/tasks/agc077_d,5,3412
+競プロ,TUPC,Topological Sort,https://atcoder.jp/contests/tupc2023/tasks/tupc2023_c,4,2000
+競プロ,TUPC,All Pairs,https://atcoder.jp/contests/tupc2022/tasks/tupc2022_g,4,2000
+競プロ,yukicoder,Simple Math?,https://yukicoder.me/problems/no/1918,4,2400
+競プロ,ARC,Two Balanced Subtrees,https://atcoder.jp/contests/arc221/tasks/arc221_d,4,2946
+競プロ,ARC,Circular Tree Embedding,https://atcoder.jp/contests/arc199/tasks/arc199_c,4,3111
+競プロ,ARC,Limestone,https://atcoder.jp/contests/arc199/tasks/arc199_d,4,3243
+競プロ,yukicoder,Addition,https://yukicoder.me/problems/no/1915,3,400
+競プロ,TUPC,Maximize Array,https://atcoder.jp/contests/tupc2023/tasks/tupc2023_i,3,1200
+競プロ,ARC,Reversi 3,https://atcoder.jp/contests/arc216/tasks/arc216_a,3,1708
+競プロ,ARC,Range Mex Sum,https://atcoder.jp/contests/arc216/tasks/arc216_b,3,1935
+競プロ,ARC,Adjacent Replace,https://atcoder.jp/contests/arc199/tasks/arc199_b,3,2212
+競プロ,ARC,Count Power of 2,https://atcoder.jp/contests/arc216/tasks/arc216_c,3,2324
+競プロ,TUPC,Shift Puzzle,https://atcoder.jp/contests/tupc2023/tasks/tupc2023_d,3,2600
+競プロ,yukicoder,Many Monster Battles,https://yukicoder.me/problems/no/1919,3,2800
+競プロ,TUPC,Matching Query,https://atcoder.jp/contests/tupc2024/tasks/tupc2024_b,3,3200
+競プロ,yukicoder,引きこもりさんは引き算が得意。,https://yukicoder.me/problems/no/1538,2,1800
+競プロ,ABC,MST Query,https://atcoder.jp/contests/abc355/tasks/abc355_f,2,1924
+競プロ,ABC,Strongly Connected 2,https://atcoder.jp/contests/abc450/tasks/abc450_f,2,1967
+競プロ,ARC,Two-Powered Sum,https://atcoder.jp/contests/arc221/tasks/arc221_b,2,2350
+競プロ,TUPC,Count Setwise Coprime,https://atcoder.jp/contests/tupc2022/tasks/tupc2022_i,2,2800
+競プロ,ABC,Colorful Christmas Tree,https://atcoder.jp/contests/abc437/tasks/abc437_g,2,2806
+競プロ,ABC,Sum of (XOR^K or 0),https://atcoder.jp/contests/abc367/tasks/abc367_g,2,3110
+競プロ,TUPC,Equidistant Binary String,https://atcoder.jp/contests/tupc2022/tasks/tupc2022_o,2,3200
+競プロ,yukicoder,GCD on Blackboard in yukicoder,https://yukicoder.me/problems/no/1730,1,1400
+競プロ,ARC,Two Arithmetic Progressions,https://atcoder.jp/contests/arc221/tasks/arc221_a,1,1686
+競プロ,TUPC,Divide Digit String,https://atcoder.jp/contests/tupc2024/tasks/tupc2024_m,1,2200
+競プロ,yukicoder,Xor Range Substring Sum Query,https://yukicoder.me/problems/no/2265,1,2800
+競プロ,TUPC,2-Power Rush,https://atcoder.jp/contests/tupc2024/tasks/tupc2024_c,1,2800
+競プロ,yukicoder,Fractions (hard),https://yukicoder.me/problems/no/2266,1,3000
+競プロ,TUPC,Shuffle and Max Bracket Score,https://atcoder.jp/contests/tupc2024/tasks/tupc2024_k,1,3000
+OMC,OMC,007D,https://onlinemathcontest.com/contests/omc007/tasks/49,4,1488
+OMC,OMC,013C,https://onlinemathcontest.com/contests/omc013/tasks/84,3,1097
+OMC,OMC,013E,https://onlinemathcontest.com/contests/omc013/tasks/86,5,1673
+OMC,OMC,014B,https://onlinemathcontest.com/contests/omc014/tasks/89,4,626
+OMC,OMC,020C,https://onlinemathcontest.com/contests/omc020/tasks/126,3,1000
+OMC,OMC,028F,https://onlinemathcontest.com/contests/omc028/tasks/205,5,2151
+OMC,OMC,080F,https://onlinemathcontest.com/contests/omc080/tasks/1606,4,1433
+OMC,OMC,087C,https://onlinemathcontest.com/contests/omc087/tasks/1458,4,1836
+OMC,OMC,111E,https://onlinemathcontest.com/contests/omc111/tasks/3774,3,1417
+OMC,OMC,MathPower 杯 2022F,https://onlinemathcontest.com/contests/mathpower2022/tasks/4127,5,1433
+OMC,OMC,181C,https://onlinemathcontest.com/contests/omc181/tasks/3197,4,1445
+その他,大学への数学,学力コンテスト 2020 年 6 月 5 番,https://x.com/torii_kyopro/status/1961995596254118331,5,
+その他,大学への数学,学力コンテスト 2022 年 4 月 6 番,https://x.com/torii_kyopro/status/1961995842317095368,3,
+その他,Daily Akari,2025 年 8 月 31 日分,https://dailyakari.com/archive/238,5,

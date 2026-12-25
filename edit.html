@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>問題を編集 | Problem Shelf</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./edit.css">
+  <script type="module" src="./edit.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="./"><img src="./mark.svg" width="36" height="36" alt="">Problem Shelf</a>
+      <a href="./">一覧に戻る</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <h1>問題を編集</h1>
+    <p>編集内容はこのブラウザに下書きとして保存されます。公開には GitHub の書き込み権限が必要です。</p>
+    <noscript>編集には JavaScript を有効にしてください。</noscript>
+    <p id="message" role="status">問題を読み込んでいます…</p>
+    <p class="warning" id="storage-warning" hidden>このブラウザでは下書きを保存できません。閉じる前に CSV をコピーしてください。</p>
+    <div id="editor" hidden>
+      <div class="toolbar">
+        <strong id="count"></strong>
+        <button id="reset" class="plain danger" hidden>下書きを破棄</button>
+        <button id="undo" disabled>元に戻す</button>
+        <button id="add">＋ 問題を追加</button>
+        <button id="publish" class="primary" disabled>GitHub で保存</button>
+      </div>
+      <div class="panel">
+        <table aria-label="編集する問題">
+          <thead>
+            <tr><th>カテゴリ</th><th>コンテスト</th><th>問題名</th><th>おすすめ度</th><th>推定diff</th><th>操作</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" hidden>「問題を追加」から最初の問題を登録できます。</p>
+      </div>
+    </div>
+  </main>
+  <dialog id="item" aria-labelledby="item-title">
+    <form id="details">
+      <h2 id="item-title"></h2>
+      <div class="fields">
+        <label>カテゴリ
+          <select name="category"><option>競プロ</option><option>OMC</option><option>その他</option></select>
+        </label>
+        <label>コンテスト
+          <input name="contest" list="contests" placeholder="例　ARC" required>
+          <datalist id="contests"></datalist>
+        </label>
+      </div>
+      <label>問題名<input name="title" required autofocus></label>
+      <label>リンク<input name="url" type="url" placeholder="https://…" required></label>
+      <div class="fields">
+        <label>おすすめ度
+          <select name="rating"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+        </label>
+        <label>推定diff（任意）<input type="number" name="diff" inputmode="numeric" min="0" step="1"></label>
+      </div>
+      <p class="warning" id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" data-close>キャンセル</button>
+        <button type="submit" class="primary" id="apply"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="save" aria-labelledby="save-title">
+    <h2 id="save-title">GitHub で保存</h2>
+    <p id="check" role="status"></p>
+    <div id="steps">
+      <ol>
+        <li>下のボタンで全問分の CSV をコピーします。</li>
+        <li>GitHub の編集画面でファイルの中をクリックし、全選択（Ctrl+A）して貼り付けます（Ctrl+V）。</li>
+        <li>「Commit changes…」を押し、main にコミットすると、数分後に公開ページに反映されます。</li>
+      </ol>
+      <div class="actions steps">
+        <button id="copy" class="primary">CSV をコピー</button>
+        <a id="github" class="button" target="_blank" rel="noopener noreferrer" href="https://github.com/toriitakuto/problem-shelf/edit/main/problems.csv">GitHub の編集画面を開く ↗</a>
+      </div>
+    </div>
+    <details id="preview">
+      <summary>下書きの CSV を表示</summary>
+      <textarea readonly id="csv" aria-label="下書きの CSV" rows="5" spellcheck="false"></textarea>
+    </details>
+    <div class="actions">
+      <button data-close>閉じる</button>
+    </div>
+  </dialog>
+</body>
+</html>
